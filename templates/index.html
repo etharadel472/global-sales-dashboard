@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Sales & Performance Dashboard</title>
+
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div>
+                <h1>Global Sales & Performance Dashboard</h1>
+                <p>Branch, product and revenue performance for 2025 and 2026</p>
+            </div>
+            <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+                 Dark Mode
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <!-- Global filters -->
+        <section class="controls" aria-label="Filters">
+            <div class="control-group">
+                <label for="branchFilter"><strong>Branch</strong></label>
+                <select id="branchFilter" class="filter-input">
+                    <option value="all">All branches</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <strong>Year</strong>
+                <label><input type="radio" name="yearFilter" value="all" class="filter-input" checked> All</label>
+                <label><input type="radio" name="yearFilter" value="2025" class="filter-input"> 2025</label>
+                <label><input type="radio" name="yearFilter" value="2026" class="filter-input"> 2026</label>
+            </div>
+
+            <div class="control-group">
+                <strong>Categories</strong>
+                <label><input type="checkbox" class="catFilter filter-input" value="Electronics" checked> Electronics</label>
+                <label><input type="checkbox" class="catFilter filter-input" value="Home Appliances" checked> Home Appliances</label>
+                <label><input type="checkbox" class="catFilter filter-input" value="Accessories" checked> Accessories</label>
+            </div>
+
+            <div class="control-group">
+                <label class="toggle">
+                    <input type="checkbox" id="productAnalysis"> <strong>Product analysis</strong>
+                </label>
+            </div>
+        </section>
+
+        <!-- KPI cards -->
+        <section class="kpi-grid" aria-label="Key figures">
+            <div class="kpi-card">
+                <span>Total revenue</span>
+                <h2 id="kpiRevenue">-</h2>
+            </div>
+            <div class="kpi-card profit">
+                <span>Net profit</span>
+                <h2 id="kpiProfit">-</h2>
+            </div>
+            <div class="kpi-card margin">
+                <span>Profit margin</span>
+                <h2 id="kpiMargin">-</h2>
+            </div>
+            <div class="kpi-card top">
+                <span>Most profitable branch</span>
+                <h2 id="kpiTopBranch">-</h2>
+            </div>
+            <div class="kpi-card branches">
+                <span>Active branches</span>
+                <h2 id="kpiBranches">-</h2>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="grid">
+            <div class="card">
+                <h3>Total Revenue and Profit by Branch</h3>
+                <div id="branchChart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3>Monthly Sales Performance Over Time</h3>
+                <div id="monthlyChart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3>Sales Distribution by Product Category</h3>
+                <div id="categoryChart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3>Top Selling Products (Quantity)</h3>
+                <div id="productsChart" class="chart"></div>
+            </div>
+            <div class="card wide">
+                <h3>Global Branch Locations & Regional Performance</h3>
+                <div class="map-layout">
+                    <div id="worldMapChart" class="chart"></div>
+                    <div id="branchDetailsBox" class="branch-details">
+                        <h4>Branch Details</h4>
+                        <p class="muted">Click any highlighted country on the map to inspect its branch performance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card wide" id="scatterCard" hidden>
+                <h3>Quantity Sold vs. Revenue Correlation</h3>
+                <div id="scatterChart" class="chart tall"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>
